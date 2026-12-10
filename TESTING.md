@@ -11,7 +11,7 @@ These tests provide the minimum in-game smoke coverage needed before releasing H
 - Repeated hugs within one second are suppressed.
 - No Hugs-related runtime exceptions occur during the test flow.
 
-A Maven CI workflow exists, but no automated test suite covering these in-game behaviors was found in the inspected repository contents. Therefore, the platform-facing behavior below must be verified in-game.
+The Baseline Smoke Tests below are automated in [`e2e/`](e2e) (`BT-001` to `BT-004`, one scenario file each, plus `OP-000`, which checks that the plugin enables without errors). They run on a real Paper server with bot players; see the README of [`paper-e2e`](https://github.com/okocraft/public-ops/tree/main/paper-e2e). Run them with `./gradlew build` and then `pnpm run e2e` in `e2e/`, or start the `E2E` workflow before a release. What the bots cannot show (rendering, the sound heard on a real client) stays a manual check.
 
 ## Core Behaviors
 
