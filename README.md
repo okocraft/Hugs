@@ -1,6 +1,6 @@
 # Hugs
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/okocraft/Hugs)
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/okocraft/Hugs/maven.yml?branch=master)
+![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/okocraft/Hugs/gradle.yml?branch=master)
 ![GitHub](https://img.shields.io/github/license/okocraft/Hugs)
 
 エンティティやプレイヤーを **スニーク + 右クリック** することで抱擁できる Spigot プラグインです。
