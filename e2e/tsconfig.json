@@ -1,6 +1,0 @@
-{
-  "extends": "@okocraft/paper-e2e/tsconfig.base.json",
-  "include": [
-    "*.ts"
-  ]
-}
