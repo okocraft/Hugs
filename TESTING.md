@@ -11,7 +11,7 @@ These tests provide the minimum in-game smoke coverage needed before releasing H
 - Repeated hugs within one second are suppressed.
 - No Hugs-related runtime exceptions occur during the test flow.
 
-The Baseline Smoke Tests below are automated in [`e2e/`](e2e) (`OP-000` and `BT-001` to `BT-004`, one scenario file each, named after the plan item). They run on a real Paper server with bot players; see the README of [`paper-e2e`](https://github.com/okocraft/public-ops/tree/main/paper-e2e). Run them with `./gradlew build` and then `paper-e2e run` (the [README of `paper-e2e`](https://github.com/okocraft/public-ops/tree/main/paper-e2e) shows how to start it), or start the `E2E` workflow before a release. What the bots cannot show (rendering, the sound heard on a real client) stays a manual check.
+The Baseline Smoke Tests below are automated in [`e2e/`](e2e), one scenario file per plan item (`OP-000`, `BT-001` to `BT-004`). They run on a real Paper server with bot players: build the plugin with `./gradlew build`, then run `paper-e2e run` in `e2e/` (the version of `paper-e2e` is pinned in `e2e/e2e.config.json`; see its [README](https://github.com/okocraft/public-ops/tree/main/paper-e2e)), or start the `E2E` workflow before a release. What the bots cannot show (rendering, the sound heard on a real client) stays a manual check.
 
 ## Core Behaviors
 

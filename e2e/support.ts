@@ -11,8 +11,27 @@ export const HUG_WINDOW_MS = 1_000;
 /** The plugin's per-player cooldown between hugs (CB-004), plus a margin. */
 export const HUG_COOLDOWN_MS = 1_200;
 
-/** Whether a bot received nothing of a hug: no heart particles and no purr. */
-export function sawNoHug(bot: TestBot, purr: number): boolean {
+/** What a bot received of a hug, in the form the evidence shows. */
+export function effectsOf(bot: TestBot, purr: number) {
   const seen = bot.received();
-  return seen.particles("heart") === 0 && seen.sounds(purr) === 0;
+  return {
+    messages: seen.messages,
+    hearts: seen.particles("heart"),
+    purrs: seen.sounds(purr),
+  };
+}
+
+export type Effects = ReturnType<typeof effectsOf>;
+
+/** Whether a bot received nothing at all: no message, no heart particles, no purr. */
+export function gotNothing(effects: Effects): boolean {
+  return effects.messages.length === 0 && effects.hearts === 0 && effects.purrs === 0;
+}
+
+/** Whether the only thing received is the vanilla "Unknown or incomplete command" error. */
+export function isUnknownCommand(effects: Effects): boolean {
+  return (
+    effects.messages.length === 1 &&
+    effects.messages[0]?.startsWith("Unknown or incomplete command") === true
+  );
 }

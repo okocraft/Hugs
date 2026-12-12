@@ -1,5 +1,5 @@
 import { scenario } from "@okocraft/paper-e2e";
-import { HUG_COOLDOWN_MS, HUG_PACKETS, PURR } from "./support.ts";
+import { HUG_COOLDOWN_MS, HUG_PACKETS, HUG_WINDOW_MS, PURR } from "./support.ts";
 
 export default scenario({
   id: "BT-003",
@@ -36,19 +36,29 @@ export default scenario({
 
     await t.step("Alice runs /hug Alice", async () => {
       await env.act(() => alice.chat("/hug Alice"), { until: () => alice.messages.length > 0 });
-      const [self, other] = [alice.received(), bob.received()];
+      const self = alice.received();
       t.check({
         key: "self",
-        title: "The self-hug gives one burst, one purr and its own message, and nothing to Bob",
-        observed: { alice: self, bob: other },
+        title: "The self-hug gives one burst, one purr and its own message",
+        observed: { alice: self },
         expect: {
           "one message, the self-hug one":
             self.messages.length === 1 && self.messages[0]?.includes("unhealed pain") === true,
           "one burst of hearts": self.particles("heart") === 1,
           "one purr": self.sounds(purr) === 1,
-          "Bob receives nothing":
-            other.messages.length + other.particles("heart") + other.sounds(purr) === 0,
         },
+      });
+      await t.checkAbsent({
+        key: "self-bystander",
+        title: "The self-hug gives Bob nothing",
+        control: "player",
+        window: { ms: HUG_WINDOW_MS, reason: "a hug reaching Bob would arrive within this window" },
+        observe: () => ({ bob: bob.received() }),
+        expect: ({ bob: seen }) => ({
+          "no message": seen.messages.length === 0,
+          "no heart particles": seen.particles("heart") === 0,
+          "no purr": seen.sounds(purr) === 0,
+        }),
       });
     });
   },

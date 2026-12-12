@@ -1,5 +1,5 @@
 import { scenario } from "@okocraft/paper-e2e";
-import { HUG_COOLDOWN_MS, HUG_PACKETS, HUG_WINDOW_MS, PURR, sawNoHug } from "./support.ts";
+import { HUG_PACKETS, HUG_WINDOW_MS, PURR, effectsOf, gotNothing } from "./support.ts";
 
 export default scenario({
   id: "BT-002",
@@ -36,24 +36,23 @@ export default scenario({
       await t.checkAbsent({
         key: "repeat",
         title: "A repeated hug within one second gives nothing",
-        control: "again",
+        control: "first",
         window: { ms: HUG_WINDOW_MS, reason: "a second hug would arrive within this window" },
         observe: () => ({ alice: alice.received(), bob: bob.received() }),
         expect: ({ alice: a, bob: b }) => ({
           "no message to either": a.messages.length + b.messages.length === 0,
-          "no hug effect for either": sawNoHug(alice, purr) && sawNoHug(bob, purr),
+          "no hug effect for either":
+            gotNothing(effectsOf(alice, purr)) && gotNothing(effectsOf(bob, purr)),
         }),
       });
     });
-
-    await t.pause(HUG_COOLDOWN_MS, "let the cooldown of the first hug expire");
 
     await t.step("Alice hugs Bob after the cooldown", async () => {
       await env.act(hugBob, { until: () => alice.messages.length > 0 });
       const a = alice.received();
       t.check({
         key: "again",
-        title: "After the cooldown the hug works again (the control of the repeat check)",
+        title: "After the cooldown the hug works again",
         observed: { alice: a },
         expect: {
           "Alice is told she hugged Bob": a.messages.some((m) => m.includes("Hugged Bob!")),
