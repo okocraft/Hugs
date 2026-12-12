@@ -1,0 +1,10 @@
+name: E2E
+# End-to-end tests on a real Paper server (e2e/). Start it by hand before a release.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    uses: okocraft/workflows/.github/workflows/paper-e2e.yml@v1

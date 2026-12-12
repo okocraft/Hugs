@@ -11,7 +11,7 @@ These tests provide the minimum in-game smoke coverage needed before releasing H
 - Repeated hugs within one second are suppressed.
 - No Hugs-related runtime exceptions occur during the test flow.
 
-A Maven CI workflow exists, but no automated test suite covering these in-game behaviors was found in the inspected repository contents. Therefore, the platform-facing behavior below must be verified in-game.
+The Baseline Smoke Tests below are automated in [`e2e/`](e2e), one scenario file per plan item (`OP-000`, `BT-001` to `BT-004`). They run on a real Paper server with bot players: build the plugin with `./gradlew build`, then run `paper-e2e run` in `e2e/` (the version of `paper-e2e` is pinned in `e2e/e2e.config.json`; see its [README](https://github.com/okocraft/public-ops/tree/main/paper-e2e)), or start the `E2E` workflow before a release. What the bots cannot show (rendering, the sound heard on a real client) stays a manual check.
 
 ## Core Behaviors
 
@@ -236,6 +236,18 @@ Related code:
 
 ## Baseline Smoke Tests
 
+### OP-000: Hugs enables and a player can join
+
+Purpose:
+Verify that the plugin enables on the current Paper runtime and that a player can join.
+
+Pass criteria:
+- The server log shows Hugs enabled once.
+- No error appears in the server log.
+
+Covers:
+- DP-006
+
 ### BT-001: Right-click hug on a living entity
 
 Purpose:
@@ -345,22 +357,22 @@ Verify that invalid or unauthorized command usage does not trigger a hug and tha
 
 Setup:
 1. Log in test players O (operator), N (not an operator, `hugs.command` not granted) and B (target).
-2. Do not make N an operator; operators get the `op` default of `hugs.command`. To test a revoked permission, use a permission plugin (for example `lp user N permission set hugs.command true` / `unset`) and read the result back (`lp user N permission check hugs.command`).
+2. Do not make N an operator at first; operators get the `op` default of `hugs.command`. To test a revoked permission, use a permission plugin (for example `lp user N permission set hugs.command true` / `unset`) and read the result back (`lp user N permission check hugs.command`).
 
 Operation:
 1. Have O run `/hug` with no arguments.
 2. Have O run `/hug HugsDefinitelyOffline` (21 characters, not a valid player name).
-3. Have O run `/hug NoSuchGuy` (a valid name of a player who is not online), then run `/hug B` about 0.4 seconds later.
+3. Have O run `/hug NoSuchGuy` (a valid name of a player who is not online), then run `/hug B` about 0.4 seconds later. This hug is also the control of the checks that nothing happened.
 4. Have N run `/hug B`.
-5. Have O run `/hug B` as a control.
+5. Make N an operator and have N run `/hug B` as a control for step 4.
 6. Run `/hug B` from the server console.
 
 Pass criteria:
 - Step 1 triggers no hug; the standard "Unknown or incomplete command" error is shown.
 - Step 2 triggers no hug; the vanilla parser answers "Invalid name or UUID".
-- Step 3: `/hug NoSuchGuy` shows only the `player-not-found` message, with no hug sound or particles, and the following `/hug B` works (no cooldown was started).
+- Step 3: `/hug NoSuchGuy` shows only the `player-not-found` message, with no hug sound or particles, and the following `/hug B` gives O and B the normal player-to-player hug feedback (no cooldown was started).
 - Step 4 triggers no hug (no particles, sound or notification for B); the command is rejected as "Unknown or incomplete command".
-- Step 5 gives O and B the normal player-to-player hug feedback, so the observation channels are known to work.
+- Step 5 gives N the normal hug feedback, so the observation channels are known to work.
 - Step 6 succeeds as a non-player sender: the console sees "Hugged B!", and B receives the notification and the sound but no particles.
 - None of the rejection paths produce a Hugs-related exception in the server log.
 
