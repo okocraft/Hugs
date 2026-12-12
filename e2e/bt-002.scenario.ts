@@ -1,0 +1,73 @@
+import { scenario } from "@okocraft/paper-e2e";
+import {
+  entityIdOf,
+  HUG_COOLDOWN_MS,
+  HUG_PACKETS,
+  HUG_WINDOW_MS,
+  PURR,
+  sawNoHug,
+} from "./support.ts";
+
+export default scenario({
+  id: "BT-002",
+  title: "A hug between players reaches both, and a repeat within a second is ignored",
+  bots: [
+    { username: "Alice", recordPackets: HUG_PACKETS },
+    { username: "Bob", recordPackets: HUG_PACKETS },
+  ],
+  async run(env, t) {
+    const [alice, bob] = [env.bot("Alice"), env.bot("Bob")];
+    const purr = await env.learnSound("Alice", PURR);
+    await env.gather("Alice", "Bob");
+    const bobId = entityIdOf(alice, "Bob");
+    const hugBob = () => alice.useEntity(bobId, { sneaking: true });
+
+    await t.step("Alice sneaks and right-clicks Bob", async () => {
+      await env.act(hugBob, { until: () => alice.messages.length > 0 && bob.messages.length > 0 });
+      const [a, b] = [alice.received(), bob.received()];
+      t.check({
+        key: "first",
+        title: "The first hug gives Alice and Bob a message, heart particles and the purr",
+        observed: { alice: a, bob: b },
+        expect: {
+          "Alice is told she hugged Bob": a.messages.some((m) => m.includes("Hugged Bob!")),
+          "Bob is told Alice hugged him": b.messages.some((m) => m.includes("Alice hugged you!")),
+          "both see hearts": a.particles("heart") >= 1 && b.particles("heart") >= 1,
+          "both hear one purr": a.sounds(purr) === 1 && b.sounds(purr) === 1,
+        },
+      });
+    });
+
+    await t.step("Alice hugs Bob again right away", async () => {
+      await env.act(hugBob);
+      await t.pause(HUG_WINDOW_MS, "a second hug would arrive within this window");
+      const [a, b] = [alice.received(), bob.received()];
+      t.check({
+        key: "repeat",
+        title: "A repeated hug within one second gives nothing",
+        observed: { alice: a, bob: b },
+        expect: {
+          "no message to either": a.messages.length + b.messages.length === 0,
+          "no hug effect for either": sawNoHug(alice, purr) && sawNoHug(bob, purr),
+        },
+      });
+    });
+
+    await t.pause(HUG_COOLDOWN_MS, "let the cooldown of the first hug expire");
+
+    await t.step("Alice hugs Bob after the cooldown", async () => {
+      await env.act(hugBob, { until: () => alice.messages.length > 0 });
+      const a = alice.received();
+      t.check({
+        key: "again",
+        title: "After the cooldown the hug works again (the control of the repeat check)",
+        observed: { alice: a },
+        expect: {
+          "Alice is told she hugged Bob": a.messages.some((m) => m.includes("Hugged Bob!")),
+          "Alice sees hearts": a.particles("heart") >= 1,
+          "Alice hears one purr": a.sounds(purr) === 1,
+        },
+      });
+    });
+  },
+});

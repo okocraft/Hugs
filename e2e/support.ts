@@ -1,13 +1,15 @@
-import type { E2eEnv, TestBot } from "@okocraft/paper-e2e";
+import type { TestBot } from "@okocraft/paper-e2e";
 
-/** What a hug looks like to one bot: the three channels Hugs uses. */
-export function observe(bot: TestBot, purr: number) {
-  return {
-    messages: bot.messages.map((message) => message.text),
-    hearts: bot.particles.filter((particle) => particle.type === "heart").length,
-    purrs: bot.sounds.filter((sound) => sound.id === purr).length,
-  };
-}
+/** The packets a hug is made of: heart particles and the purr. */
+export const HUG_PACKETS = /world_particles|sound_effect/;
+
+export const PURR = "minecraft:entity.cat.purr";
+
+/** Long enough for a hug to arrive; a "no hug" check reads after this window. */
+export const HUG_WINDOW_MS = 1_000;
+
+/** The plugin's per-player cooldown between hugs (CB-004), plus a margin. */
+export const HUG_COOLDOWN_MS = 1_200;
 
 /** Entity id of a player as another bot sees it (the target of `useEntity`). */
 export function entityIdOf(viewer: TestBot, name: string): number {
@@ -18,11 +20,8 @@ export function entityIdOf(viewer: TestBot, name: string): number {
   return id;
 }
 
-export const HUG_CHANNELS = /world_particles|sound_effect/;
-
-/** Places the players next to each other. */
-export async function gather(env: E2eEnv, ...names: string[]): Promise<void> {
-  for (const [index, name] of names.entries()) {
-    await env.teleport(name, index, -60, 0);
-  }
+/** Whether a bot received nothing of a hug: no heart particles and no purr. */
+export function sawNoHug(bot: TestBot, purr: number): boolean {
+  const seen = bot.received();
+  return seen.particles("heart") === 0 && seen.sounds(purr) === 0;
 }

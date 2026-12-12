@@ -11,7 +11,7 @@ These tests provide the minimum in-game smoke coverage needed before releasing H
 - Repeated hugs within one second are suppressed.
 - No Hugs-related runtime exceptions occur during the test flow.
 
-The Baseline Smoke Tests below are automated in [`e2e/`](e2e) (`BT-001` to `BT-004`, one scenario file each, plus `OP-000`, which checks that the plugin enables without errors). They run on a real Paper server with bot players; see the README of [`paper-e2e`](https://github.com/okocraft/public-ops/tree/main/paper-e2e). Run them with `./gradlew build` and then `paper-e2e run` (the [README of `paper-e2e`](https://github.com/okocraft/public-ops/tree/main/paper-e2e) shows how to start it), or start the `E2E` workflow before a release. What the bots cannot show (rendering, the sound heard on a real client) stays a manual check.
+The Baseline Smoke Tests below are automated in [`e2e/`](e2e) (`OP-000` and `BT-001` to `BT-004`, one scenario file each, named after the plan item). They run on a real Paper server with bot players; see the README of [`paper-e2e`](https://github.com/okocraft/public-ops/tree/main/paper-e2e). Run them with `./gradlew build` and then `paper-e2e run` (the [README of `paper-e2e`](https://github.com/okocraft/public-ops/tree/main/paper-e2e) shows how to start it), or start the `E2E` workflow before a release. What the bots cannot show (rendering, the sound heard on a real client) stays a manual check.
 
 ## Core Behaviors
 
@@ -235,6 +235,18 @@ Related code:
 - `src/main/java/net/okocraft/hugs/Hugs.java`
 
 ## Baseline Smoke Tests
+
+### OP-000: Hugs enables and a player can join
+
+Purpose:
+Verify that the plugin enables on the current Paper runtime and that a player can join.
+
+Pass criteria:
+- The server log shows Hugs enabled once.
+- No error appears in the server log.
+
+Covers:
+- DP-006
 
 ### BT-001: Right-click hug on a living entity
 
