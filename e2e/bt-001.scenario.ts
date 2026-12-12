@@ -13,17 +13,17 @@ export default scenario({
 
     await t.step("Alice right-clicks the cow without sneaking", async () => {
       await env.act(() => alice.useEntity(cow, { sneaking: false }));
-      await t.pause(HUG_WINDOW_MS, "a hug would arrive within this window");
-      const seen = alice.received();
-      t.check({
+      await t.checkAbsent({
         key: "plain",
         title: "A right-click without sneaking gives no hug message, heart particles or purr",
-        observed: { alice: seen },
-        expect: {
+        control: "hug",
+        window: { ms: HUG_WINDOW_MS, reason: "a hug would arrive within this window" },
+        observe: () => ({ alice: alice.received() }),
+        expect: ({ alice: seen }) => ({
           "no message": seen.messages.length === 0,
           "no heart particles": seen.particles("heart") === 0,
           "no purr": seen.sounds(purr) === 0,
-        },
+        }),
       });
     });
 

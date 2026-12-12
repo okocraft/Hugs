@@ -1,12 +1,5 @@
 import { scenario } from "@okocraft/paper-e2e";
-import {
-  entityIdOf,
-  HUG_COOLDOWN_MS,
-  HUG_PACKETS,
-  HUG_WINDOW_MS,
-  PURR,
-  sawNoHug,
-} from "./support.ts";
+import { HUG_COOLDOWN_MS, HUG_PACKETS, HUG_WINDOW_MS, PURR, sawNoHug } from "./support.ts";
 
 export default scenario({
   id: "BT-002",
@@ -19,7 +12,7 @@ export default scenario({
     const [alice, bob] = [env.bot("Alice"), env.bot("Bob")];
     const purr = await env.learnSound("Alice", PURR);
     await env.gather("Alice", "Bob");
-    const bobId = entityIdOf(alice, "Bob");
+    const bobId = alice.entityIdOf("Bob");
     const hugBob = () => alice.useEntity(bobId, { sneaking: true });
 
     await t.step("Alice sneaks and right-clicks Bob", async () => {
@@ -40,16 +33,16 @@ export default scenario({
 
     await t.step("Alice hugs Bob again right away", async () => {
       await env.act(hugBob);
-      await t.pause(HUG_WINDOW_MS, "a second hug would arrive within this window");
-      const [a, b] = [alice.received(), bob.received()];
-      t.check({
+      await t.checkAbsent({
         key: "repeat",
         title: "A repeated hug within one second gives nothing",
-        observed: { alice: a, bob: b },
-        expect: {
+        control: "again",
+        window: { ms: HUG_WINDOW_MS, reason: "a second hug would arrive within this window" },
+        observe: () => ({ alice: alice.received(), bob: bob.received() }),
+        expect: ({ alice: a, bob: b }) => ({
           "no message to either": a.messages.length + b.messages.length === 0,
           "no hug effect for either": sawNoHug(alice, purr) && sawNoHug(bob, purr),
-        },
+        }),
       });
     });
 
