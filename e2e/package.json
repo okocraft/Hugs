@@ -2,14 +2,8 @@
   "name": "e2e",
   "private": true,
   "type": "module",
-  "scripts": {
-    "e2e": "paper-e2e run",
-    "typecheck": "tsc"
-  },
   "devDependencies": {
-    "@okocraft/paper-e2e": "https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.1.0/okocraft-paper-e2e-0.1.0.tgz",
-    "@types/node": "26",
-    "typescript": "7"
+    "@okocraft/paper-e2e": "https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.2.0/okocraft-paper-e2e-0.2.0.tgz"
   },
   "engines": {
     "node": ">=24"

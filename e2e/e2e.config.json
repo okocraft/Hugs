@@ -1,14 +1,5 @@
 {
   "minecraft": {
     "fromCatalog": "../gradle/libs.versions.toml#paper"
-  },
-  "plugins": [
-    "../build/libs/Hugs-*.jar"
-  ],
-  "dependencies": [],
-  "reset": [
-    "plugins/Hugs",
-    "ops.json",
-    "usercache.json"
-  ]
+  }
 }

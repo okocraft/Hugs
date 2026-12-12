@@ -12,14 +12,8 @@ importers:
   .:
     devDependencies:
       '@okocraft/paper-e2e':
-        specifier: https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.1.0/okocraft-paper-e2e-0.1.0.tgz
-        version: https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.1.0/okocraft-paper-e2e-0.1.0.tgz
-      '@types/node':
-        specifier: '26'
-        version: 26.6.11
-      typescript:
-        specifier: '7'
-        version: 7.0.2
+        specifier: https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.2.0/okocraft-paper-e2e-0.2.0.tgz
+        version: https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.2.0/okocraft-paper-e2e-0.2.0.tgz
 
 packages:
 
@@ -31,9 +25,9 @@ packages:
     resolution: {integrity: sha512-CO+SE4weOsfJf+C5LM8argzvotrXw252/ZU6SM2Tz63fEblhH1uuVaaO4ISYFuN4Q6BhTo7I3qIdi8ydUQCqhw==}
     engines: {node: '>=16'}
 
-  '@okocraft/paper-e2e@https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.1.0/okocraft-paper-e2e-0.1.0.tgz':
-    resolution: {integrity: sha512-f0qyRCN5BsvURaLps53XO1o/F2vEujtNLD9ld+UjlM9+WPz3IkqXk7Ugk4SasrKhL0cuFbQm+/qAgvtZvY79Dg==, tarball: https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.1.0/okocraft-paper-e2e-0.1.0.tgz}
-    version: 0.1.0
+  '@okocraft/paper-e2e@https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.2.0/okocraft-paper-e2e-0.2.0.tgz':
+    resolution: {integrity: sha512-T3kS44OiKrEyVeNx2O6XF7MYwJS9Agl5NKKeUVId9IVBucs/wBz5jzttTLeRU3pfAJxm1qbVAXB6NbZEwJXKCQ==, tarball: https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.2.0/okocraft-paper-e2e-0.2.0.tgz}
+    version: 0.2.0
     engines: {node: '>=24'}
     hasBin: true
 
@@ -474,9 +468,11 @@ snapshots:
       jsonwebtoken: 9.0.3
       uuid: 14.0.3
 
-  '@okocraft/paper-e2e@https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.1.0/okocraft-paper-e2e-0.1.0.tgz':
+  '@okocraft/paper-e2e@https://github.com/okocraft/public-ops/releases/download/paper-e2e-v0.2.0/okocraft-paper-e2e-0.2.0.tgz':
     dependencies:
+      '@types/node': 26.6.11
       mineflayer: 4.39.0
+      typescript: 7.0.2
     transitivePeerDependencies:
       - encoding
       - supports-color
