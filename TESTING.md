@@ -327,7 +327,7 @@ Verify the command-based hug path and the special self-hug behavior.
 
 Setup:
 1. Log in test players A and B.
-2. Make A an operator or otherwise grant A the `hugs.command` permission.
+2. Grant A the `hugs.command` permission (`lp user A permission set hugs.command true`); do not use `op`.
 
 Operation:
 1. Have A run `/hug B`.
@@ -356,15 +356,15 @@ Purpose:
 Verify that invalid or unauthorized command usage does not trigger a hug and that permission and input failures are handled safely.
 
 Setup:
-1. Log in test players O (operator), N (not an operator, `hugs.command` not granted) and B (target).
-2. Do not make N an operator at first; operators get the `op` default of `hugs.command`. To test a revoked permission, use a permission plugin (for example `lp user N permission set hugs.command true` / `unset`) and read the result back (`lp user N permission check hugs.command`).
+1. Log in test players O (granted `hugs.command`), N (`hugs.command` not granted) and B (target).
+2. Grant `hugs.command` to O only: `lp user O permission set hugs.command true`, and read the result back (`lp user O permission check hugs.command`). Use LuckPerms, not `op`, for every permission test.
 
 Operation:
 1. Have O run `/hug` with no arguments.
 2. Have O run `/hug HugsDefinitelyOffline` (21 characters, not a valid player name).
 3. Have O run `/hug NoSuchGuy` (a valid name of a player who is not online), then run `/hug B` about 0.4 seconds later. This hug is also the control of the checks that nothing happened.
 4. Have N run `/hug B`.
-5. Make N an operator and have N run `/hug B` as a control for step 4.
+5. Grant N `hugs.command` and have N run `/hug B` as a control for step 4.
 6. Run `/hug B` from the server console.
 
 Pass criteria:

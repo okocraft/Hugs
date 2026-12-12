@@ -5,11 +5,11 @@ export default scenario({
   id: "BT-003",
   title: "/hug hugs another player, and /hug on oneself gives the self-hug message",
   bots: [hugBot("Alice"), hugBot("Bob")],
-  setupCommands: ["op Alice"],
   async run(env, t) {
     const [alice, bob] = [env.bot("Alice"), env.bot("Bob")];
     const purr = await env.learnSound("Alice", PURR);
     await env.gather("Alice", "Bob");
+    await env.permission("Alice", "hugs.command", "true");
 
     await t.step("Alice runs /hug Bob", async () => {
       await env.act(() => alice.chat("/hug Bob"), {

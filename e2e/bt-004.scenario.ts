@@ -5,11 +5,11 @@ export default scenario({
   id: "BT-004",
   title: "/hug rejections give no hug effect, and player-not-found starts no cooldown",
   bots: [hugBot("Olive"), hugBot("Nora"), hugBot("Bob")],
-  setupCommands: ["op Olive"],
   async run(env, t) {
     const [olive, nora, bob] = [env.bot("Olive"), env.bot("Nora"), env.bot("Bob")];
     const purr = await env.learnSound("Olive", PURR);
     await env.gather("Olive", "Nora", "Bob");
+    await env.permission("Olive", "hugs.command", "true");
 
     /** The bot runs the command and waits for the server's answer. */
     const attempt = async (bot: typeof olive, command: string): Promise<void> => {
@@ -105,8 +105,8 @@ export default scenario({
       });
     });
 
-    await t.step("Nora is made an operator and runs /hug Bob again", async () => {
-      await env.act(() => env.server.command("op Nora"), { until: () => nora.messages.length > 0 });
+    await t.step("Nora is granted hugs.command and runs /hug Bob again", async () => {
+      await env.permission("Nora", "hugs.command", "true");
       await env.act(() => nora.chat("/hug Bob"), { until: () => nora.messages.length > 0 });
       const seen = effectsOf(nora, purr);
       t.check({
