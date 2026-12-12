@@ -1,13 +1,10 @@
 import { scenario } from "@okocraft/paper-e2e";
-import { HUG_COOLDOWN_MS, HUG_PACKETS, HUG_WINDOW_MS, PURR } from "./support.ts";
+import { HUG_COOLDOWN_MS, hugBot, HUG_WINDOW_MS, PURR } from "./support.ts";
 
 export default scenario({
   id: "BT-003",
   title: "/hug hugs another player, and /hug on oneself gives the self-hug message",
-  bots: [
-    { username: "Alice", recordPackets: HUG_PACKETS },
-    { username: "Bob", recordPackets: HUG_PACKETS },
-  ],
+  bots: [hugBot("Alice"), hugBot("Bob")],
   setupCommands: ["op Alice"],
   async run(env, t) {
     const [alice, bob] = [env.bot("Alice"), env.bot("Bob")];

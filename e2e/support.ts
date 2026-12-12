@@ -3,6 +3,11 @@ import type { TestBot } from "@okocraft/paper-e2e";
 /** The packets a hug is made of: heart particles and the purr. */
 export const HUG_PACKETS = /world_particles|sound_effect/;
 
+/** A bot that records the packets a hug is made of. */
+export function hugBot(username: string) {
+  return { username, recordPackets: HUG_PACKETS };
+}
+
 export const PURR = "minecraft:entity.cat.purr";
 
 /** Long enough for a hug to arrive; a "no hug" check reads after this window. */

@@ -1,5 +1,5 @@
 import { scenario } from "@okocraft/paper-e2e";
-import { HUG_PACKETS, HUG_WINDOW_MS, PURR } from "./support.ts";
+import { hugBot, HUG_WINDOW_MS, PURR } from "./support.ts";
 
 /** Where the cow is spawned; Alice stands two blocks away from it. */
 const COW = { x: 0, y: -60, z: 2 };
@@ -7,7 +7,7 @@ const COW = { x: 0, y: -60, z: 2 };
 export default scenario({
   id: "BT-001",
   title: "Sneak + right-click hugs a cow, a plain right-click does not",
-  bots: [{ username: "Alice", recordPackets: HUG_PACKETS }],
+  bots: [hugBot("Alice")],
   async run(env, t) {
     const alice = env.bot("Alice");
     const purr = await env.learnSound("Alice", PURR);

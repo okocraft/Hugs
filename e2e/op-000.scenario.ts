@@ -8,14 +8,14 @@ export default scenario({
   title: "Hugs enables and a player can join",
   bots: ["Alice"],
   async run(env, t) {
-    const lines = () => env.server.lines.filter((line) => line.includes("Hugs"));
+    const logged = () => env.server.lines.filter((line) => line.includes("Hugs"));
     t.check({
       key: "enabled",
       title: "Hugs is enabled",
-      observed: { hugsLines: lines() },
+      observed: { hugsLines: logged() },
       expect: {
         "the plugin was enabled once":
-          lines().filter((l) => l.includes("Enabling Hugs")).length === 1,
+          logged().filter((l) => l.includes("Enabling Hugs")).length === 1,
       },
     });
     await t.checkAbsent({
@@ -26,7 +26,7 @@ export default scenario({
         ms: LATE_ERROR_WINDOW_MS,
         reason: "a failure would be logged within this window",
       },
-      observe: () => ({ hugsLines: lines() }),
+      observe: () => ({ hugsLines: logged() }),
       expect: ({ hugsLines }) => ({
         "no Hugs line is an error": hugsLines.every((line) => !/\b(ERROR|SEVERE)\b/.test(line)),
         "Hugs is not disabled": hugsLines.every((line) => !line.includes("Disabling Hugs")),

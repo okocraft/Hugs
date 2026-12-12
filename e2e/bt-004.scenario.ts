@@ -1,21 +1,10 @@
 import { scenario } from "@okocraft/paper-e2e";
-import {
-  effectsOf,
-  gotNothing,
-  HUG_PACKETS,
-  HUG_WINDOW_MS,
-  isUnknownCommand,
-  PURR,
-} from "./support.ts";
+import { effectsOf, gotNothing, hugBot, HUG_WINDOW_MS, isUnknownCommand, PURR } from "./support.ts";
 
 export default scenario({
   id: "BT-004",
   title: "/hug rejections give no hug effect, and player-not-found starts no cooldown",
-  bots: [
-    { username: "Olive", recordPackets: HUG_PACKETS },
-    { username: "Nora", recordPackets: HUG_PACKETS },
-    { username: "Bob", recordPackets: HUG_PACKETS },
-  ],
+  bots: [hugBot("Olive"), hugBot("Nora"), hugBot("Bob")],
   setupCommands: ["op Olive"],
   async run(env, t) {
     const [olive, nora, bob] = [env.bot("Olive"), env.bot("Nora"), env.bot("Bob")];
@@ -66,20 +55,22 @@ export default scenario({
     });
 
     await t.step(
+      // The /hug Bob that follows is also the control of the other checks of this scenario.
       "Olive runs /hug on a player who is not online, then /hug Bob at once",
       async () => {
         await attempt(olive, "/hug NoSuchGuy");
         const rejected = effectsOf(olive, purr);
         await env.act(() => olive.chat("/hug Bob"), { until: () => olive.messages.length > 0 });
-        const [hug, others] = [
+        const [hug, bystander, target] = [
           effectsOf(olive, purr),
-          [effectsOf(nora, purr), effectsOf(bob, purr)],
+          effectsOf(nora, purr),
+          effectsOf(bob, purr),
         ];
         t.check({
           key: "offline",
           title:
-            "/hug on a valid name that is not online shows only player-not-found and starts no cooldown: the next /hug Bob works (this is also the control of the checks of this scenario)",
-          observed: { rejected, hug, nora: others[0], bob: others[1] },
+            "/hug on a name that is not online shows only player-not-found and starts no cooldown",
+          observed: { rejected, hug, nora: bystander, bob: target },
           expect: {
             "the rejection is only player-not-found":
               rejected.messages.length === 1 &&
@@ -89,10 +80,10 @@ export default scenario({
             "Olive is told she hugged Bob": hug.messages.some((m) => m.includes("Hugged Bob!")),
             "Olive sees hearts and hears one purr": hug.hearts >= 1 && hug.purrs === 1,
             "Bob is told, sees hearts and hears one purr":
-              others[1]?.messages.some((m) => m.includes("Olive hugged you!")) === true &&
-              (others[1]?.hearts ?? 0) >= 1 &&
-              others[1]?.purrs === 1,
-            "Nora gets nothing": others[0] !== undefined && gotNothing(others[0]),
+              target.messages.some((m) => m.includes("Olive hugged you!")) &&
+              target.hearts >= 1 &&
+              target.purrs === 1,
+            "Nora gets nothing": gotNothing(bystander),
           },
         });
       },

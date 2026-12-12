@@ -1,13 +1,10 @@
 import { scenario } from "@okocraft/paper-e2e";
-import { HUG_PACKETS, HUG_WINDOW_MS, PURR, effectsOf, gotNothing } from "./support.ts";
+import { HUG_COOLDOWN_MS, hugBot, HUG_WINDOW_MS, PURR, effectsOf, gotNothing } from "./support.ts";
 
 export default scenario({
   id: "BT-002",
   title: "A hug between players reaches both, and a repeat within a second is ignored",
-  bots: [
-    { username: "Alice", recordPackets: HUG_PACKETS },
-    { username: "Bob", recordPackets: HUG_PACKETS },
-  ],
+  bots: [hugBot("Alice"), hugBot("Bob")],
   async run(env, t) {
     const [alice, bob] = [env.bot("Alice"), env.bot("Bob")];
     const purr = await env.learnSound("Alice", PURR);
@@ -47,7 +44,8 @@ export default scenario({
       });
     });
 
-    // The repeat step's observation window (HUG_WINDOW_MS) is what lets the cooldown expire here.
+    await t.pause(HUG_COOLDOWN_MS, "let the cooldown of the first hug expire");
+
     await t.step("Alice hugs Bob after the cooldown", async () => {
       await env.act(hugBob, { until: () => alice.messages.length > 0 });
       const a = alice.received();
