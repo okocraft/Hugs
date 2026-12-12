@@ -1,5 +1,4 @@
 name: E2E
-# End-to-end tests on a real server (e2e/). They run when e2e/ changes (on pull requests and on master), and can be started by hand before a release.
 on:
   push:
     branches: [ master ]
