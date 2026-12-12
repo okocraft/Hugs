@@ -47,6 +47,7 @@ export default scenario({
       });
     });
 
+    // The repeat step's observation window (HUG_WINDOW_MS) is what lets the cooldown expire here.
     await t.step("Alice hugs Bob after the cooldown", async () => {
       await env.act(hugBob, { until: () => alice.messages.length > 0 });
       const a = alice.received();

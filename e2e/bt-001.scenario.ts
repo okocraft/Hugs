@@ -52,8 +52,8 @@ export default scenario({
           "one burst of 13 hearts": burst.length === 1 && burst[0]?.amount === 13,
           "the burst is at the cow, not at Alice":
             burst[0] !== undefined &&
-            Math.hypot(burst[0].x - COW.x, burst[0].z - COW.z) < 1 &&
-            Math.abs(burst[0].y - COW.y) < 3,
+            Math.hypot(burst[0].x - COW.x, burst[0].z - COW.z) < 0.25 &&
+            Math.abs(burst[0].y - COW.y) < 0.5,
           "one purr": seen.sounds(purr) === 1,
         },
       });

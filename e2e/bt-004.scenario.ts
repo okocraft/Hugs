@@ -10,7 +10,7 @@ import {
 
 export default scenario({
   id: "BT-004",
-  title: "/hug rejections give no hug effect and start no cooldown",
+  title: "/hug rejections give no hug effect, and player-not-found starts no cooldown",
   bots: [
     { username: "Olive", recordPackets: HUG_PACKETS },
     { username: "Nora", recordPackets: HUG_PACKETS },
@@ -79,7 +79,7 @@ export default scenario({
           key: "offline",
           title:
             "/hug on a valid name that is not online shows only player-not-found and starts no cooldown: the next /hug Bob works (this is also the control of the checks of this scenario)",
-          observed: { rejected, hug, bob: others[1] },
+          observed: { rejected, hug, nora: others[0], bob: others[1] },
           expect: {
             "the rejection is only player-not-found":
               rejected.messages.length === 1 &&
@@ -130,17 +130,19 @@ export default scenario({
     });
 
     await t.step("The console runs hug Bob", async () => {
+      const logged = env.server.lines.length;
       await env.act(() => env.server.command("hug Bob"), { until: () => bob.messages.length > 0 });
+      const consoleLines = env.server.lines.slice(logged);
       const seen = effectsOf(bob, purr);
       t.check({
         key: "console",
         title: "The console can hug: it is told, and Bob gets the notification and the purr",
         observed: {
           bob: seen,
-          console: env.server.lines.filter((line) => line.includes("Hugged")),
+          console: consoleLines,
         },
         expect: {
-          "the console is told it hugged Bob": env.server.lines.some((line) =>
+          "the console is told it hugged Bob": consoleLines.some((line) =>
             line.includes("Hugged Bob!"),
           ),
           "Bob is told he was hugged": seen.messages.some((m) => m.includes("hugged you!")),
