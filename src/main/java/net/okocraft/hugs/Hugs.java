@@ -33,7 +33,7 @@ public class Hugs extends JavaPlugin implements Listener {
     private static final long HUG_COOLDOWN_NANOS = Duration.ofSeconds(1).toNanos();
 
     private static final Sound HUG_SOUND =
-            Sound.sound(SoundEventKeys.ENTITY_CAT_PURR, Sound.Source.MASTER, 0.96f, 1.0f);
+            Sound.sound(SoundEventKeys.ENTITY_CAT_PURR.key(), Sound.Source.MASTER, 0.96f, 1.0f);
 
     private final Map<UUID, Long> lastHugTime = new ConcurrentHashMap<>();
 
